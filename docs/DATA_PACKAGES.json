@@ -1,0 +1,98 @@
+{
+  "release_date": "2026-12-16",
+  "folder_url": "https://drive.google.com/drive/folders/1kkDo2mJehD4JOgET2g6ZGry2O7sSH7kn",
+  "public_scene_ids": [
+    "building",
+    "emerald_crossing_balloon_groups",
+    "modern_city_people",
+    "park"
+  ],
+  "paper_scene_count": 12,
+  "public_scene_count": 4,
+  "access": "Anyone with the link can view and download",
+  "verification": {
+    "anonymous_listing_and_exact_sizes": true,
+    "full_anonymous_download_sha256": [
+      "README.txt",
+      "RELEASE_INDEX.json",
+      "SHA256SUMS",
+      "building.zip",
+      "metadata.zip"
+    ],
+    "remaining_large_packages": "Anonymous download Content-Length and 64KiB prefix checked; full remote SHA downloads not claimed"
+  },
+  "files": [
+    {
+      "name": "building.zip",
+      "bytes": 81090964,
+      "sha256": "2869890db787006bf952957428915a96bc62f17c3c7fc208a15c4025a9bb7f2b",
+      "url": "https://drive.google.com/file/d/1V7KqILtlIw9hqnz1olDiC3Omhh_hPKZH/view",
+      "remote_size_verified": true,
+      "anonymous_download_access_verified": true,
+      "full_anonymous_download_sha256_verified": true
+    },
+    {
+      "name": "emerald_crossing_balloon_groups.zip",
+      "bytes": 782073962,
+      "sha256": "9523664876260ae1682d4e997ae13d5add2740e05c2eb9de93d4b308aaeeb650",
+      "url": "https://drive.google.com/file/d/1RZtmKmGh9oFeN12WjIeqtTpvQHoZ93_9/view",
+      "remote_size_verified": true,
+      "anonymous_download_access_verified": true,
+      "full_anonymous_download_sha256_verified": false
+    },
+    {
+      "name": "metadata.zip",
+      "bytes": 44547,
+      "sha256": "6abd80724df0d0a17131ce92988a61b38a9a53477f34607694b8a8abf5fbfb08",
+      "url": "https://drive.google.com/file/d/1yqRc8YXCamyZpNW9aTE3cof1cA4n3Oik/view",
+      "remote_size_verified": true,
+      "anonymous_download_access_verified": true,
+      "full_anonymous_download_sha256_verified": true
+    },
+    {
+      "name": "modern_city_people.zip",
+      "bytes": 881584774,
+      "sha256": "fe9cd094f5ddf49d25b4d819c7f2bd4bd480a160a09e632cdd1e1aa84dc1417c",
+      "url": "https://drive.google.com/file/d/1zybumoh0G41K43QauqvBdKKLRr3OY9AW/view",
+      "remote_size_verified": true,
+      "anonymous_download_access_verified": true,
+      "full_anonymous_download_sha256_verified": false
+    },
+    {
+      "name": "park.zip",
+      "bytes": 170590921,
+      "sha256": "2e64c18cec502b05f08b39fd40e9a8646bdd8eb553736eb27e4e6545513765be",
+      "url": "https://drive.google.com/file/d/1epp8LsOywY9Hyz_2nlj9mokXVUfnzsdC/view",
+      "remote_size_verified": true,
+      "anonymous_download_access_verified": true,
+      "full_anonymous_download_sha256_verified": false
+    },
+    {
+      "name": "README.txt",
+      "bytes": 1229,
+      "sha256": "951e6f4283925300ea1c45205e8b56866eeaff453faf9836e2ee95c9c4bed932",
+      "url": "https://drive.google.com/file/d/1m-RTTwKCkzTKVVj0uSdcm8bTaQzG5DhA/view",
+      "remote_size_verified": true,
+      "anonymous_download_access_verified": true,
+      "full_anonymous_download_sha256_verified": true
+    },
+    {
+      "name": "RELEASE_INDEX.json",
+      "bytes": 2258,
+      "sha256": "d7e6871b3058968b7287ff48f53cd874fb7a3fc581470e86e62d041fa9bd90a0",
+      "url": "https://drive.google.com/file/d/15XIcgfioPEwI_rBHbjknm0P9lLydurAZ/view",
+      "remote_size_verified": true,
+      "anonymous_download_access_verified": true,
+      "full_anonymous_download_sha256_verified": true
+    },
+    {
+      "name": "SHA256SUMS",
+      "bytes": 424,
+      "sha256": "6e3250f58a177ca14a742dc9add7291efa80f27e2fb1f5479eb0aefdcda581d3",
+      "url": "https://drive.google.com/file/d/1mybH7hzNR2CLWuS909g_gRmD4ndQWC-c/view",
+      "remote_size_verified": true,
+      "anonymous_download_access_verified": true,
+      "full_anonymous_download_sha256_verified": true
+    }
+  ]
+}

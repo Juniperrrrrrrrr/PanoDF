@@ -1,0 +1,4 @@
+# Critical recorded runtime constraints; not a complete historical dependency lock.
+torch==2.5.1
+torchvision==0.20.1
+numpy<2

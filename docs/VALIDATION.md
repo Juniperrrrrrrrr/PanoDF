@@ -37,6 +37,68 @@ Not performed in this release:
 - A complete paper metric rerun or reproduction of all training results.
 
 These steps require the documented Linux/CUDA environment and external data/base
-weights. The exact historical SAM 2 and fused-ssim upstream revisions and public
-data/model URLs remain to be supplied. Do not interpret the CPU checks as proof
+weights. The exact historical SAM 2 and fused-ssim upstream revisions remain
+unrecovered. Scene checkpoints are not distributed; data availability is
+tracked separately in DATA.md. Do not interpret the CPU checks as proof
 that an arbitrary newer dependency revision is compatible.
+
+## Repository/data completion checks (2026-12-16)
+
+The completion pass started from public `main` commit `2f57063`, preserving the
+MIT license and the author's third-party notice updates.
+
+- Located the physical standard archive and compared all twelve scene input names
+  and recorded image checksums with the previously SHA-verified server archive.
+  All archived initialization files also match this repository's paper manifests,
+  including Building's required geometry. No new geometry/splits were generated.
+- Read and checked every selected core source file: 2,045 files, 1,586 disturbed
+  observations, 163 test references and 163 test masks across the twelve scenes.
+  Verified SHA-256, native 2880×1440 image dimensions, binary masks and exact
+  reconstruction/CNN fit/validation/test membership. Source files were not modified.
+- Prepared per-scene ZIP files and verified their CRCs/SHA-256. The core is
+  4,644,053,918 bytes before ZIP packaging. Native depth/raw capture and caches
+  were omitted because the documented entry points use the preserved initial clouds.
+- Following the author's publication decision, selected City/Balloons/Park/Building
+  for public upload and retained the other eight verified packages locally.
+  The four-scene public core contains 749 files, 586 observations, 59 test
+  references and 59 masks. Actually extracted its ZIPs into a clean directory and
+  verified the extracted data with `tools/verify_dataset.py`.
+- Ran physical input export and `prepare_run.py` for Balloons using output paths
+  containing spaces. All 200 image copies, archived geometry and 180/20 split
+  passed. The base-checkpoint path was an explicit temporary fixture only;
+  no checkpoint was loaded and no training was started.
+- Exercised `make_metric_manifest.py` and `evaluate_guarded.py --validate-only`
+  against all four extracted public scenes and their existing paper render sets.
+  Exact test membership and render/GT/mask hashes/dimensions passed. This was
+  input validation; no new numerical metrics or experiment results were published.
+- Re-ran `tests/check_release.py`. Frozen scientific sources/kernel, sixteen
+  configurations/splits, architecture, rotation matrices and area reductions pass.
+  Added a nontrivial singleton-branch test: PE changes score values, while the
+  fused output remains identical and gate gradients are zero. No learned model
+  was retrained or changed.
+- Checked documented CLI help, all Python syntax, installation shell syntax and
+  README shell blocks. CPU used Python 3.13.9/PyTorch 2.14.1 on macOS, with no CUDA.
+
+The saved server file inventory lists `sam_2-1.0.dist-info` and
+`fused_ssim-1.0.0.dist-info` in the preserved paper runtime. A read-only attempt to
+retrieve their installation provenance through the stopped-space web file API
+was blocked by a browser automation timeout. No source `.git` record for these
+packages was found in the retained inventory. These facts do not establish their
+historical upstream commit IDs; the source revision gap in INSTALL.md remains.
+No paid compute space was reopened to change the environment or rerun training.
+
+Upload and anonymous-access verification are separate from these local checks;
+current public availability is stated in DATA.md. Do not infer successful public
+hosting from local ZIP/data validation.
+
+## Public hosting checks (2026-12-16)
+
+All four author-created scene ZIPs, metadata, README, index and checksum list
+were actually uploaded to the dedicated Drive folder with anyone-with-link
+viewer access. A new empty-cookie session listed all eight files anonymously
+and confirmed their exact original byte sizes. README, index, SHA256SUMS,
+metadata and the complete Building ZIP were anonymously downloaded and
+SHA-256 matched. For City/Balloons/Park, the public download Content-Length and
+a 64 KiB prefix matched; a full remote SHA download of these three is not claimed.
+The verified IDs, package hashes, byte sizes and scope are in DATA_PACKAGES.json.
+No permission on another Drive directory was changed.

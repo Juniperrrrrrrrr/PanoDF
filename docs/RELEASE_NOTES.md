@@ -39,3 +39,13 @@ CUDA implementation or an instruction to overwrite the installed package.
 CUDA builds/training/rendering have not been rerun on this Mac. See
 `VALIDATION.md` for checks actually completed in this release. Packaging/CPU
 checks do not constitute reproduction of the paper's metrics.
+
+## Repository completion
+
+The follow-up pass preserves the MIT/third-party updates on public `main`,
+adds installation/data/ablation documentation and a read-only standard-bundle
+verifier, and simplifies the homepage around the current pipeline. Scientific
+sources, existing configuration values, frame lists and the numerical kernel
+remain unchanged. Public data scope is the four author-created scenes; original
+OmniLocalRF data remain at their official source. See DATA.md for actual access
+status and VALIDATION.md for the checks performed.

@@ -36,3 +36,10 @@ env/
 *.log
 *.jsonl
 !manifests/**
+/work/
+/paper_bundle/
+/release/
+.credentials/
+rclone.conf
+client_secret*.json
+oauth*.json

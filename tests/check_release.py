@@ -16,6 +16,22 @@ for k in [1,3,10]:
  assert result.shape==(256,8,16) and weights.shape==(k,1,8,16)
  assert torch.allclose(weights.sum(0),torch.ones_like(weights[0]),atol=1e-6)
  if k==1:assert torch.equal(weights,torch.ones_like(weights))
+# A nontrivial gate can change its score with PE, but a singleton softmax
+# must leave the fused feature unchanged and propagate zero gate gradient.
+torch.manual_seed(17)
+feature=torch.nn.functional.normalize(torch.randn(1,256,8,16),dim=1)
+gate=fusion.FusionGate()
+with torch.no_grad():gate.score.weight.normal_(std=.02)
+position=fusion.geometry(8,16,256,'cpu')[None]
+score_pe=gate(feature,position)
+f_pe,w_pe=fusion.fuse_views(feature,fusion.rotations(1,'cpu'),256,'cnn',gate)
+gate.position_encoding=False
+score_nope=gate(feature,position)
+f_nope,w_nope=fusion.fuse_views(feature,fusion.rotations(1,'cpu'),256,'cnn',gate)
+assert not torch.equal(score_pe,score_nope), 'Fixture must actually exercise PE'
+assert torch.equal(f_pe,f_nope) and torch.equal(w_pe,w_nope)
+f_nope.sum().backward()
+assert all(p.grad is not None and torch.count_nonzero(p.grad)==0 for p in gate.parameters())
 assert fusion.geometry(8,16,256,'cpu').shape==(8,8,16)
 assert losses.cosine_weighted_mean(torch.ones(3,8,16))==1
 mask=torch.zeros(8,16);mask[:,0]=1
