@@ -28,11 +28,114 @@ paper-specific archived initialization and evaluation resources are not being
 rehosted without redistribution permission. See the per-scene access table and
 exact download-validation scope in [DATA.md](docs/DATA.md).
 
-The recorded training environment is Linux x86-64, Python **3.11.17**, PyTorch
-**2.5.1+cu124**, CUDA **12.4**, and NVIDIA RTX 4090. CPU/package checks on macOS
-are not a fresh Linux/CUDA reproduction. Some external source revisions remain
-unrecovered; installation instructions distinguish them from known runtime
-versions.
+## Installation
+
+Run the commands below from the repository root in a dedicated **Linux/NVIDIA
+CUDA** environment. The recorded runtime is Python **3.11.17**, PyTorch
+**2.5.1+cu124**, torchvision **0.20.1+cu124** and CUDA **12.4**. Install the
+[CUDA 12.4 toolkit](https://developer.nvidia.com/cuda-12-4-0-download-archive),
+a compatible NVIDIA driver, Git and a CUDA-compatible C++ compiler first;
+`nvcc --version` must resolve to the intended toolkit. The PyTorch wheel alone
+does not provide the compiler needed to build this project's CUDA extensions.
+
+### Main dependencies
+
+| Dependency and source | Used for | Version/source status |
+| --- | --- | --- |
+| [PyTorch and torchvision](https://pytorch.org/get-started/previous-versions/#v251) | Tensor operations, optimization and image I/O | Recorded `2.5.1+cu124` / `0.20.1+cu124`; use the official cu124 wheels below |
+| [SAM 2](https://github.com/facebookresearch/sam2) | Frozen Hiera-small image encoder, using `build_sam2()` and `image_encoder`'s `backbone_fpn` | Installed package `SAM-2 1.0`; SAM 2.1 small config and weights |
+| [fused-ssim](https://github.com/rahul-goel/fused-ssim) | Differentiable full SSIM map before cosine-area reduction in the reconstruction loss | Installed `1.0.0`; requires the `FusedSSIMMap` API, not just scalar `fused_ssim()` |
+| [simple-knn: project-pinned source](https://github.com/camenduru/simple-knn/tree/44f764299fa305faf6ec5ebd99939e0508331503) ([original upstream](https://gitlab.inria.fr/bkerbl/simple-knn)) | `simple_knn._C.distCUDA2` for initial Gaussian scales | Exact source pin from `Thirdparty/SimpleKNN.py` |
+| [NeRFICG](https://github.com/nerficg-project/nerficg), [SPaGS](https://junboli-cn.github.io/spags/) and MortonEncoding | Framework, panoramic rasterizer and spatial indexing | Required source is already bundled; build the local extensions below |
+
+The ordinary Python dependencies are listed in [requirements.txt](requirements.txt).
+The source pins for SAM 2 and fused-ssim below were **reviewed on 2026-12-16**:
+the installed SAM 2 builder, small config and three backbone/base files, and the
+complete fused-ssim Python module, match those official revisions byte for byte.
+Their declared requirements admit the recorded Python/PyTorch/torchvision
+versions. The original installations were from local directories and did not
+record Git commit IDs; these are checked source examples, **not recovered
+historical install pins or a freshly validated CUDA build**. Details are in
+[INSTALL.md](docs/INSTALL.md).
+
+### Install packages and build extensions
+
+```bash
+conda create -n panodf python=3.11.17 -y
+conda activate panodf
+python -m pip install torch==2.5.1 torchvision==0.20.1 \
+  --index-url https://download.pytorch.org/whl/cu124
+python -m pip install -c constraints-paper.txt -r requirements.txt \
+  'setuptools>=61.0' wheel ninja
+
+python -m pip install --no-build-isolation -c constraints-paper.txt \
+  'git+https://github.com/camenduru/simple-knn@44f764299fa305faf6ec5ebd99939e0508331503'
+python -m pip install --no-build-isolation -c constraints-paper.txt \
+  'git+https://github.com/facebookresearch/sam2.git@2b90b9f5ceec907a1c18123530e92e794ad901a4'
+python -m pip install --no-build-isolation -c constraints-paper.txt \
+  'git+https://github.com/rahul-goel/fused-ssim.git@a7c48d6dd7ac6dc39a7958c7c4452e0b10418f38'
+python -m pip install --no-build-isolation \
+  ./code/nerficg/src/CudaUtils/MortonEncoding
+bash code/tools/install_backend.sh
+```
+
+[constraints-paper.txt](constraints-paper.txt) prevents dependency resolution
+from replacing the recorded PyTorch/torchvision pair. `--no-build-isolation`
+lets the extension builds use that installed PyTorch. The backend script
+reinstalls **this checkout's** SPaGS backend in the active environment; use it
+rather than substituting another renderer or an upstream framework installation.
+
+[NVIDIA Apex](https://github.com/NVIDIA/apex) is optional: without it, the
+existing Gaussian optimizer uses fused PyTorch Adam. GUI/W&B and SAM 2 notebook,
+video-demo or training extras are not required by the archived headless runs.
+PanoDF uses the frozen SAM 2 **image encoder**, not its promptable mask decoder;
+SAM 2's optional connected-components postprocessing is not part of this path.
+
+### Obtain the SAM 2 base weights
+
+Installing the SAM 2 package does **not** download the base checkpoint. Follow
+[the official checkpoint instructions](https://github.com/facebookresearch/sam2#download-checkpoints)
+or download only the required **SAM 2.1 Hiera-small** weights:
+
+```bash
+mkdir -p weights
+curl --fail --location \
+  --output weights/sam2.1_hiera_small.pt \
+  https://dl.fbaipublicfiles.com/segment_anything_2/092824/sam2.1_hiera_small.pt
+export SAM2_CHECKPOINT="$PWD/weights/sam2.1_hiera_small.pt"
+```
+
+The matching package config is **`configs/sam2.1/sam2.1_hiera_s.yaml`**, the
+reconstruction/pretraining default. `Features.py` loads it with `build_sam2()`.
+To use an existing download, set `SAM2_CHECKPOINT` to its absolute path.
+`prepare_run.py --sam2-checkpoint` writes it into the run config;
+`train_fusion.py --base-checkpoint` loads the same base model. Per-scene fusion
+weights are trained separately by the commands below. Third-party base weights
+and scene checkpoints are not uploaded to this code repository.
+
+### Lightweight checks and evaluation-only use
+
+```bash
+python tools/check_environment.py --cuda
+python tests/check_release.py
+```
+
+The first checks the runtime, CUDA availability, extension imports and supported
+`FusedSSIMMap.forward` signature. The second performs the existing CPU source,
+configuration and mathematical checks. They do not constitute complete training
+or a fresh GPU forward/backward reproduction.
+
+To evaluate **already rendered ERP images**, the guarded WS-PSNR/WS-SSIM path
+needs only NumPy, Pillow and OpenCV; it does not load SAM 2, a checkpoint or the
+CUDA rasterizer. In a separate Python environment, install:
+
+```bash
+python -m pip install -c constraints-paper.txt 'numpy<2' Pillow opencv-python
+python tools/evaluate_guarded.py --help
+```
+
+Then use the existing manifest/evaluation commands below. Re-rendering a Gaussian
+checkpoint still needs the CUDA rendering stack; it is not evaluation-only use.
 
 ## Prepare a scene
 
@@ -43,7 +146,7 @@ using Balloons (`emerald_crossing_balloon_groups`) is:
 ```bash
 export BUNDLE_ROOT=/path/to/paper_bundle
 export DATASET_ROOT="$PWD/work/inputs/emerald_crossing_balloon_groups"
-export SAM2_CHECKPOINT=/path/to/weights/sam2.1_hiera_small.pt
+export SAM2_CHECKPOINT="$PWD/weights/sam2.1_hiera_small.pt"
 export RUN_DIR="$PWD/work/runs/emerald_crossing_balloon_groups"
 
 python tools/verify_dataset.py --bundle-root "$BUNDLE_ROOT" \

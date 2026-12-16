@@ -1,85 +1,71 @@
-# Installation and dependency status
+# Installation provenance and validation scope
 
-## Recorded environment
+The ordered installation commands, official project links, checkpoint download
+and environment checks are maintained in [README.md](../README.md#installation).
+Run that single sequence from the repository root in a dedicated environment;
+this file records the version evidence and remaining limits.
 
-The paper runs recorded Linux x86-64, Python 3.11.17, PyTorch 2.5.1+cu124,
-torchvision 0.20.1 and CUDA 12.4 on RTX 4090. The framework's
-`development_versions` constants are upstream defaults, not this experiment's
-runtime. This repository retains the actual scientific sources and CUDA backend.
-The current packaging checks use macOS/CPU and do not establish a fresh GPU build.
+## Recorded runtime and installed packages
 
-Use a CUDA 12.4 development toolkit with `nvcc`, an appropriate NVIDIA driver,
-a C++ compiler, Ninja and GLM development headers. In a new environment:
+The paper runtime recorded Linux x86-64, Python 3.11.17, CUDA 12.4 and RTX 4090.
+The retained training environment's installed metadata and version files were
+read on 2026-12-16 and confirm PyTorch **2.5.1+cu124**, torchvision
+**0.20.1+cu124**, **SAM-2 1.0** and **fused-ssim 1.0.0**.
+Package versions do not identify immutable source commits.
 
-```bash
-conda create -n panodf python=3.11.17 -y
-conda activate panodf
-python -m pip install torch==2.5.1 torchvision==0.20.1 \
-  --index-url https://download.pytorch.org/whl/cu124
-python -m pip install -c constraints-paper.txt -r requirements.txt ninja
-```
+The [official PyTorch previous-version instructions](https://pytorch.org/get-started/previous-versions/#v251)
+provide the 2.5.1/0.20.1 cu124 wheel pair used by the README.
+`constraints-paper.txt` protects that pair and NumPy <2; it is not a complete
+historical transitive dependency lock. Build the included MortonEncoding and
+SPaGS extensions against the selected PyTorch/CUDA toolkit. No separate
+NeRFICG/SPaGS installation or replacement renderer is required.
 
-The constraints keep dependency resolution from silently replacing the paper's
-PyTorch/torchvision versions. They are a critical-runtime constraint, not a full
-historical transitive dependency lock.
+## Source revisions used in the README examples
 
-## External source dependencies
-
-| Dependency | Source/version evidence | Validation status |
+| Dependency | Checked source | Actual evidence |
 | --- | --- | --- |
-| PyTorch / torchvision | 2.5.1+cu124 / 0.20.1 recorded in the run runtime | Historical runtime; not newly GPU-tested here |
-| simple-knn | `camenduru/simple-knn` commit `44f764299fa305faf6ec5ebd99939e0508331503`, retained in `Thirdparty/SimpleKNN.py` | Archived source pin |
-| SAM 2 | Official `facebookresearch/sam2`; Hiera-small SAM 2.1 checkpoint and `sam2.1_hiera_s.yaml` interface | Exact historical upstream commit not recovered |
-| fused-ssim | Official `rahul-goel/fused-ssim`; archived `FusedSSIMMap` interface in `SSIM_RUNTIME_SOURCE.py` | Exact historical upstream commit not recovered |
-| MortonEncoding / SPaGS backend | Source included in this repository and bound by the scientific SHA list | macOS did not build CUDA extensions |
+| simple-knn | [`camenduru/simple-knn@44f7642`](https://github.com/camenduru/simple-knn/tree/44f764299fa305faf6ec5ebd99939e0508331503) | Exact install pin retained in `Thirdparty/SimpleKNN.py`; uses `distCUDA2` |
+| SAM 2 | [`facebookresearch/sam2@2b90b9f`](https://github.com/facebookresearch/sam2/tree/2b90b9f5ceec907a1c18123530e92e794ad901a4) | Installed builder, small YAML, `sam2_base.py`, `image_encoder.py` and `hieradet.py` are byte-identical to this official source |
+| fused-ssim | [`rahul-goel/fused-ssim@a7c48d6`](https://github.com/rahul-goel/fused-ssim/tree/a7c48d6dd7ac6dc39a7958c7c4452e0b10418f38) | Installed `fused_ssim/__init__.py` and archived `SSIM_RUNTIME_SOURCE.py` are byte-identical to this official source |
 
-The missing historical commits are a real environment gap. A current upstream
-HEAD is not claimed to reproduce the original installation. Choose and record
-explicit source revisions whose declared requirements admit the constrained
-runtime; the command below deliberately requires those values instead of silently
-installing an arbitrary future HEAD:
+The installed SAM 2 and fused-ssim `direct_url.json` records name local source
+directories, with no VCS commit IDs. Their exact **historical installation
+commits remain unconfirmed**. The README's explicit upstream pins were checked
+for source interfaces and declared requirements, not newly installed/built on
+Linux/CUDA. Do not describe them as recovered historical pins or a fully tested
+new environment. No separate fork is indicated by the checked Python source;
+matching Python source alone does not verify the original CUDA build sources.
 
-```bash
-: "${SAM2_REV:?Set SAM2_REV to an explicitly reviewed commit or tag}"
-: "${FUSED_SSIM_REV:?Set FUSED_SSIM_REV to an explicitly reviewed commit or tag}"
-python -m pip install --no-build-isolation -c constraints-paper.txt \
-  'git+https://github.com/camenduru/simple-knn@44f764299fa305faf6ec5ebd99939e0508331503'
-python -m pip install --no-build-isolation -c constraints-paper.txt \
-  "git+https://github.com/facebookresearch/sam2.git@${SAM2_REV:?Set an explicit SAM 2 revision}"
-python -m pip install --no-build-isolation -c constraints-paper.txt \
-  "git+https://github.com/rahul-goel/fused-ssim.git@${FUSED_SSIM_REV:?Set an explicit fused-ssim revision}"
-python -m pip install --no-build-isolation ./code/nerficg/src/CudaUtils/MortonEncoding
-bash code/tools/install_backend.sh
-python tools/check_environment.py --cuda
-```
+SAM 2 requires Python >=3.10, torch >=2.5.1 and torchvision >=0.20.1; fused-ssim
+requires Python >=3.8 and torch >=2.0. These accept the recorded runtime.
+Ordinary dependencies remain in `requirements.txt`, and the SAM 2 installer
+also installs its declared Hydra/iopath dependencies. `--no-build-isolation`
+uses the selected PyTorch when compiling extensions.
 
-Set `SAM2_REV` and `FUSED_SSIM_REV` to actual reviewed revisions before running
-that block. Their historical values are not invented here. The archived
-`SSIM_RUNTIME_SOURCE.py` is a comparison record, not a drop-in replacement for a
-mismatched compiled extension.
+## Required model and SSIM interface
 
-Apex was optional in the archived implementation. Without it, the existing
-fused PyTorch Adam fallback is used. This packaging task does not change that
-optimizer choice or any training parameter.
+The code calls `sam2.build_sam.build_sam2()` with
+`configs/sam2.1/sam2.1_hiera_s.yaml` and **`sam2.1_hiera_small.pt`**, retains the
+frozen image encoder, and reads its 256-channel `backbone_fpn` output. The
+[official weight instructions](https://github.com/facebookresearch/sam2#download-checkpoints)
+are separate from package installation; the README downloads only this small
+checkpoint and passes its path through `--sam2-checkpoint` / `--base-checkpoint`.
 
-## Base checkpoint and checks
+`Methods/PanoDF/CosineLosses.py` directly uses `FusedSSIMMap.apply()` with native
+same padding, train=True and spatial_dims=2, then cosine-reduces the full map.
+A scalar-only SSIM implementation is insufficient. The checked source exposes
+`forward(ctx, C1, C2, img1, img2, padding, train, spatial_dims)`, one of the three
+signatures accepted by the unchanged training/environment checks.
+`SSIM_RUNTIME_SOURCE.py` remains a comparison record, not an alternative
+compiled extension or a file to copy over an arbitrary installation.
 
-Obtain `sam2.1_hiera_small.pt` from the
-[official SAM 2 checkpoint instructions](https://github.com/facebookresearch/sam2#download-checkpoints).
-Keep it outside Git and point `SAM2_CHECKPOINT` to its actual path. Scene-specific
-fusion and Gaussian checkpoints are not distributed in this release; the pipeline
-trains fresh per-scene fusion and reconstruction models.
+Apex is optional; the existing Gaussian optimizer falls back to fused PyTorch
+Adam when Apex is absent. Evaluation of existing renders uses the unchanged
+NumPy/Pillow/OpenCV kernel and does not need these training extensions or base
+weights. GUI and SAM 2 demo/notebook extras are not required for headless runs.
 
-`check_environment.py --cuda` checks the actual Python/PyTorch/CUDA versions,
-required imports, and supported `FusedSSIMMap.forward` signatures. A passing
-import check alone does not prove training/rendering correctness. The CPU checks
-are:
-
-```bash
-python tests/check_release.py
-python tools/check_environment.py
-python tools/verify_dataset.py --help
-```
-
-See [VALIDATION.md](VALIDATION.md) for the exact checks completed, including the
-steps that have not been executed on a fresh Linux/CUDA installation.
+`check_environment.py --cuda` checks versions, CUDA availability, imports and the
+map signature, not full training. This documentation pass performed read-only
+runtime/source comparison and local lightweight checks; no GPU installation,
+training, CUDA build or checkpoint rendering was run. Earlier validation is
+recorded in [VALIDATION.md](VALIDATION.md).
