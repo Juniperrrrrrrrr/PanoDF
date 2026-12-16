@@ -12,6 +12,8 @@
 - PyTorch, torchvision, NumPy, Pillow, OpenCV and other Python dependencies
   retain their original licenses.
 
-The upstream MIT notices are not a new ownership claim over those projects.
-PanoDF-specific author metadata, final citation and release license selection
-remain TODO for the authors before a public release.
+Original PanoDF contributions are licensed under the [MIT License](../LICENSE),
+Copyright (c) 2026 PanoDF contributors. Third-party components retain their
+original licenses and copyright notices.
+
+PanoDF-specific author metadata and the final citation await author confirmation.
