@@ -1,0 +1,17 @@
+{
+  "split": "validation",
+  "images": [
+    "images/0002.png",
+    "images/0013.png",
+    "images/0024.png",
+    "images/0035.png",
+    "images/0046.png",
+    "images/0057.png",
+    "images/0068.png",
+    "images/0079.png",
+    "images/0090.png",
+    "images/0102.png",
+    "images/0113.png",
+    "images/0124.png"
+  ]
+}

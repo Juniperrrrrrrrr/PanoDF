@@ -1,0 +1,434 @@
+[
+  {
+    "run": "/panodf_corse_native2880_white_compare18_20261121/cos_weighted/runs/pavillion_on",
+    "scene": "pavillion_on",
+    "directions": 3,
+    "original_files_sha256": {
+      "config.yaml": "c8437f58bcfa708726c2ebc84d6cf664df76e7f35f4ff5b21253e6213ad47fd8",
+      "provenance.json": "8b2cf9824780696c51eaf6692040b8ad4eb21acef11f52adc9cec01bc3276ffb",
+      "split_manifest.json": "d1200d6df15384fe0e8f52ea3041ba26cb53d8660f929d701f8a55f60c4dc25c",
+      "fusion_train.json": "d703ad5b610d3fcbdc83a4eabbd55732f4840d65b188889bb45aebf00316a8cd",
+      "fusion_validation.json": "f12f37ab0e1918230b10808a3abaad10ada579bbc3bea1acfa09b99b51ba929e"
+    },
+    "scientific_configuration": {
+      "seed": 42,
+      "background": "white",
+      "directions": 3,
+      "fusion_steps": 1000
+    },
+    "position_encoding": true,
+    "train_frames": 112,
+    "test_frames": 13,
+    "timer_scope": "native original PanoDF_corse white-background online rendering/SAM2/frozen scalar-score CNN/Mask five cos-latitude losses/backward/Gaussian optimization and densification; CUDA-synchronized 1000-step blocks",
+    "excluded": "independent fresh shared CNN pretraining, initialization, fixed input feature cache, progress/checkpoint/validation/final render",
+    "initialization_sha256": {
+      "reconstruction.json": "80a4764acd38dfa8cb6598085f9f25dae03cb31473dbf95f0ac57c4d3aabd605",
+      "reconstruction.ply": "1eedf143a2269edfd0541c5522abf112a70964826188d41b7355d9bccdc53321"
+    }
+  },
+  {
+    "run": "/panodf_corse_native2880_white_compare18_20261121/cos_weighted/runs/lone_monk_on",
+    "scene": "lone_monk_on",
+    "directions": 3,
+    "original_files_sha256": {
+      "config.yaml": "79f3ea953504a3ff814482ab048a4b06d04b9fd0ae75c9e2d0b04244bbb85de3",
+      "provenance.json": "5d77d2840ccf0d06940fd322594baafb18a19ff3173f334ad0117461ba52e041",
+      "split_manifest.json": "d1200d6df15384fe0e8f52ea3041ba26cb53d8660f929d701f8a55f60c4dc25c",
+      "fusion_train.json": "e4da4dc87902e91cfb11aa4b3278b4d486a5338af7fdfae7b140417bfa667d11",
+      "fusion_validation.json": "0d29c6ac8e0a93398669c04a377040d31ce234aee899ab77d7440517471dbfec"
+    },
+    "scientific_configuration": {
+      "seed": 42,
+      "background": "white",
+      "directions": 3,
+      "fusion_steps": 1000
+    },
+    "position_encoding": true,
+    "train_frames": 112,
+    "test_frames": 13,
+    "timer_scope": "native original PanoDF_corse white-background online rendering/SAM2/frozen scalar-score CNN/Mask five cos-latitude losses/backward/Gaussian optimization and densification; CUDA-synchronized 1000-step blocks",
+    "excluded": "independent fresh shared CNN pretraining, initialization, fixed input feature cache, progress/checkpoint/validation/final render",
+    "initialization_sha256": {
+      "reconstruction.json": "c3c33006b1d63481cc38c18b6a1087b95b5d1b82ed4fbebcebbd6a7b4ed70e0b",
+      "reconstruction.ply": "66c4c52e438e1be0f265e543b0b80e1d9a7247a2d48e059470b5d7dedfac1e90"
+    }
+  },
+  {
+    "run": "/panodf_corse_native2880_white_compare18_20261121/cos_weighted/runs/modern_city_people",
+    "scene": "modern_city_people",
+    "directions": 3,
+    "original_files_sha256": {
+      "config.yaml": "63cc05ac2e2f8bb9c32684685aefc5b8eae6cae962fd35fc08a8f65545231a5e",
+      "provenance.json": "2567844802a792d0a3f24c6c6c91f4d2e1f30286542f601eee95af9f0c525a8a",
+      "split_manifest.json": "39de600d3e02f1db0e927130a60939b055788c66edf29f9c47ee532700078716",
+      "fusion_train.json": "7c3ff9cdb5d81afb073439e7a5e7a8848a9d857fe99f690c353a1c09aea37b53",
+      "fusion_validation.json": "7d59de59cb72a62fb07e86a4cdca13779bffe49b68664056f4e9aa499590c006"
+    },
+    "scientific_configuration": {
+      "seed": 42,
+      "background": "white",
+      "directions": 3,
+      "fusion_steps": 1000
+    },
+    "position_encoding": true,
+    "train_frames": 180,
+    "test_frames": 20,
+    "timer_scope": "native original PanoDF_corse white-background online rendering/SAM2/frozen scalar-score CNN/Mask five cos-latitude losses/backward/Gaussian optimization and densification; CUDA-synchronized 1000-step blocks",
+    "excluded": "independent fresh shared CNN pretraining, initialization, fixed input feature cache, progress/checkpoint/validation/final render",
+    "initialization_sha256": {
+      "reconstruction.json": "df004e40945bd74ecc34ec8e9c7823d1caa44645afc0365892a0982ae8dc4d42",
+      "reconstruction.ply": "73727d055199c9c811123ef8053b9521d5f4846f7dc4fbbe04e6661df168c2f0"
+    }
+  },
+  {
+    "run": "/panodf_corse_native2880_white_compare18_20261121/cos_weighted/runs/emerald_crossing_balloon_groups",
+    "scene": "emerald_crossing_balloon_groups",
+    "directions": 3,
+    "original_files_sha256": {
+      "config.yaml": "8c5069793286f1fb2f035e22c9c09e3c54e94547273115c10c2f1e9e17c267fc",
+      "provenance.json": "992170f073e4fe57d3e5f793498e5eac7763a4307d196f5f91620d4f66dcd7f5",
+      "split_manifest.json": "39de600d3e02f1db0e927130a60939b055788c66edf29f9c47ee532700078716",
+      "fusion_train.json": "7b9af8f960139070f02e95f46e90f6e57e5a6391558ebc56fa2bab5d843e7dfa",
+      "fusion_validation.json": "4ea27a01c4e901502b650a9e8d5946c11a0733df29e5a7cc9b7ed65da2a2150c"
+    },
+    "scientific_configuration": {
+      "seed": 42,
+      "background": "white",
+      "directions": 3,
+      "fusion_steps": 1000
+    },
+    "position_encoding": true,
+    "train_frames": 180,
+    "test_frames": 20,
+    "timer_scope": "native original PanoDF_corse white-background online rendering/SAM2/frozen scalar-score CNN/Mask five cos-latitude losses/backward/Gaussian optimization and densification; CUDA-synchronized 1000-step blocks",
+    "excluded": "independent fresh shared CNN pretraining, initialization, fixed input feature cache, progress/checkpoint/validation/final render",
+    "initialization_sha256": {
+      "reconstruction.json": "2cdf2741bf229a1b2bbc049e96c48e0a5cf57c6c3d6fad19ea64cddebb592861",
+      "reconstruction.ply": "59873f90953d4dabc807c42cdd6e05d35db0d2566fd79296d7d6c2feca53b5c3"
+    }
+  },
+  {
+    "run": "/panodf_corse_native2880_white_compare18_20261121/cos_weighted/runs/library",
+    "scene": "library",
+    "directions": 3,
+    "original_files_sha256": {
+      "config.yaml": "0b16d6f5578f26b399e1fae354f5c58ffd0b564b7cc44a258d8218c969e6c6eb",
+      "provenance.json": "bffee2751f658a6632a57b154aa984bbde6625a147f22713a78b96bc6517603d",
+      "split_manifest.json": "510b86c732140f8accdd8a939e57db7e27e10e6e62f77410938641878fdaf218",
+      "fusion_train.json": "51c7ff37f90a65418e789ca7d306855f2089da23abdd6eb62b64bcab323b881c",
+      "fusion_validation.json": "0c8bbc6a18def4f3c09956c2c11a96291a6daa500df5a844470e3a5fd62b6c10"
+    },
+    "scientific_configuration": {
+      "seed": 42,
+      "background": "white",
+      "directions": 3,
+      "fusion_steps": 1000
+    },
+    "position_encoding": true,
+    "train_frames": 112,
+    "test_frames": 13,
+    "timer_scope": "native original PanoDF_corse white-background online rendering/SAM2/frozen scalar-score CNN/Mask five cos-latitude losses/backward/Gaussian optimization and densification; CUDA-synchronized 1000-step blocks",
+    "excluded": "independent fresh shared CNN pretraining, initialization, fixed input feature cache, progress/checkpoint/validation/final render",
+    "initialization_sha256": {
+      "reconstruction.json": "377d01ec4501856c2aa2b25e4c6675def1d706828956027becec28762e0c7629",
+      "reconstruction.ply": "0dfb9ae5e44f4cf32a150b4b732f55e513352a26433f461ece3e5ac5396c9b2d"
+    }
+  },
+  {
+    "run": "/panodf_corse_native2880_white_compare18_20261121/cos_weighted/runs/dormitory",
+    "scene": "dormitory",
+    "directions": 3,
+    "original_files_sha256": {
+      "config.yaml": "b0d94728f80546fdf4d40a26e9fd2898fa549c077468688df324e8718bbf2f6e",
+      "provenance.json": "3315bb30289c5dc9d84840ab6fafba08653354cbcd9b4bb6716a8fcd76c105a2",
+      "split_manifest.json": "510b86c732140f8accdd8a939e57db7e27e10e6e62f77410938641878fdaf218",
+      "fusion_train.json": "2fe85077e3712711f06525fe44038decf8a10eb04c5d5f5b5e126bc69909290f",
+      "fusion_validation.json": "e487784957f7cf63dbc108495cd28b81d5e49523dfadd6dda26271560476b147"
+    },
+    "scientific_configuration": {
+      "seed": 42,
+      "background": "white",
+      "directions": 3,
+      "fusion_steps": 1000
+    },
+    "position_encoding": true,
+    "train_frames": 112,
+    "test_frames": 13,
+    "timer_scope": "native original PanoDF_corse white-background online rendering/SAM2/frozen scalar-score CNN/Mask five cos-latitude losses/backward/Gaussian optimization and densification; CUDA-synchronized 1000-step blocks",
+    "excluded": "independent fresh shared CNN pretraining, initialization, fixed input feature cache, progress/checkpoint/validation/final render",
+    "initialization_sha256": {
+      "reconstruction.json": "fa06237276dbf69ca5cdc9c1d613574c9f6929e7333e639388e9395eaeb5b276",
+      "reconstruction.ply": "80b3ceaa662ca81daf5170966214f99778427b4c8e6eaee3321d935975385cc5"
+    }
+  },
+  {
+    "run": "/panodf_corse_native2880_white_compare18_20261121/cos_weighted/runs/temple",
+    "scene": "temple",
+    "directions": 3,
+    "original_files_sha256": {
+      "config.yaml": "a10d9a07716ae91302d040ee2aeeb2caee2cad656cadad2b98bd35c58eea3060",
+      "provenance.json": "4d222d92bb831f223ab932a5abe50d89ec30a6527cce62be5a555fcc793045f7",
+      "split_manifest.json": "510b86c732140f8accdd8a939e57db7e27e10e6e62f77410938641878fdaf218",
+      "fusion_train.json": "0d2701892c3f385b409b03f61b1e57b2daf822207964e35d97352f2e7fda76bc",
+      "fusion_validation.json": "9ab8d591996cba34eb2e4e47c0c16dadeb4a2de6d2491987aa297fe855df0f7a"
+    },
+    "scientific_configuration": {
+      "seed": 42,
+      "background": "white",
+      "directions": 3,
+      "fusion_steps": 1000
+    },
+    "position_encoding": true,
+    "train_frames": 112,
+    "test_frames": 13,
+    "timer_scope": "native original PanoDF_corse white-background online rendering/SAM2/frozen scalar-score CNN/Mask five cos-latitude losses/backward/Gaussian optimization and densification; CUDA-synchronized 1000-step blocks",
+    "excluded": "independent fresh shared CNN pretraining, initialization, fixed input feature cache, progress/checkpoint/validation/final render",
+    "initialization_sha256": {
+      "reconstruction.json": "2efd4e0eb0d09c39af88dea63cfaa6483d308e3453cd88542fc1564bd0890680",
+      "reconstruction.ply": "a5e6d2054cd6d7b37248c710b5879b68bcec506ae572a76154d66cb4b5a34020"
+    }
+  },
+  {
+    "run": "/panodf_corse_native2880_white_compare18_20261121/cos_weighted/runs/yongsil",
+    "scene": "yongsil",
+    "directions": 3,
+    "original_files_sha256": {
+      "config.yaml": "09f5c50f98c0e0c1cf6cdb1f03900630181ddd6faf600f00be5f9d904fa855c0",
+      "provenance.json": "8a8075fff7f76004b6e386f4d60b4a93885d2fdc3c1136bcea7dadfd3014f718",
+      "split_manifest.json": "510b86c732140f8accdd8a939e57db7e27e10e6e62f77410938641878fdaf218",
+      "fusion_train.json": "6da31da8764662bce577c5e89eb78c5826f02717d55fb074702e30cfc455bf09",
+      "fusion_validation.json": "c2ccf576f5774e4c0a52a0cbdf859e47ead2adefb2eac2017d52e8ae412c8089"
+    },
+    "scientific_configuration": {
+      "seed": 42,
+      "background": "white",
+      "directions": 3,
+      "fusion_steps": 1000
+    },
+    "position_encoding": true,
+    "train_frames": 112,
+    "test_frames": 13,
+    "timer_scope": "native original PanoDF_corse white-background online rendering/SAM2/frozen scalar-score CNN/Mask five cos-latitude losses/backward/Gaussian optimization and densification; CUDA-synchronized 1000-step blocks",
+    "excluded": "independent fresh shared CNN pretraining, initialization, fixed input feature cache, progress/checkpoint/validation/final render",
+    "initialization_sha256": {
+      "reconstruction.json": "586dcc16b6fe17419cc8e1becae1e167b58cb1fcb51cd77ad2f037e612651554",
+      "reconstruction.ply": "563f7744529cc80e5c5070c53ecc8accf65fedbbd80e374d797e9f20d0eea228"
+    }
+  },
+  {
+    "run": "/panodf_corse_native2880_white_compare18_20261121/cos_weighted/runs/rocket",
+    "scene": "rocket",
+    "directions": 3,
+    "original_files_sha256": {
+      "config.yaml": "9b7a14aa268a21544d85d9b540c15414d18d655ac215cbdc229a98748327ac61",
+      "provenance.json": "9e527cc97450fda0eadabf406564c97a76205ae10d4ddc61bee27c65a5e5f55a",
+      "split_manifest.json": "510b86c732140f8accdd8a939e57db7e27e10e6e62f77410938641878fdaf218",
+      "fusion_train.json": "7bcb00a441b2e0bd2ec4200bce5d0eec1301245eb4737d70d9e0eaa38ed11a49",
+      "fusion_validation.json": "8d629836dc81b17915cd626e38fad709ab7ee2beba35ee806f4c645df979a2eb"
+    },
+    "scientific_configuration": {
+      "seed": 42,
+      "background": "white",
+      "directions": 3,
+      "fusion_steps": 1000
+    },
+    "position_encoding": true,
+    "train_frames": 112,
+    "test_frames": 13,
+    "timer_scope": "native original PanoDF_corse white-background online rendering/SAM2/frozen scalar-score CNN/Mask five cos-latitude losses/backward/Gaussian optimization and densification; CUDA-synchronized 1000-step blocks",
+    "excluded": "independent fresh shared CNN pretraining, initialization, fixed input feature cache, progress/checkpoint/validation/final render",
+    "initialization_sha256": {
+      "reconstruction.json": "7c6c371f23957dfdd102b0ad20553bc9886dca9890318641db33b10711a430d4",
+      "reconstruction.ply": "da6e51bcf69bcaed443e118fd3bf37e465973d5fb631eab4e61db968eb073ef9"
+    }
+  },
+  {
+    "run": "/panodf_corse_native2880_white_compare18_20261121/cos_weighted/runs/red_building",
+    "scene": "red_building",
+    "directions": 3,
+    "original_files_sha256": {
+      "config.yaml": "51406c1fa2dee6d291a8837487d8dd9aa43618d9eec92ae3aa310ad8a0aac573",
+      "provenance.json": "b1d960e8202413cda2025523ae7b3b8cb5bb69861fd34fee79acee8f10f5ee7e",
+      "split_manifest.json": "510b86c732140f8accdd8a939e57db7e27e10e6e62f77410938641878fdaf218",
+      "fusion_train.json": "d46a769f119e6ca04e11aca5a62b430968dfcb0cc0bf5bbb5373b85c17fa9ce6",
+      "fusion_validation.json": "aeaca8a2646ffb3a1baf95dc56aaf76cc3378e6c25a26ca11ec749381a19bdba"
+    },
+    "scientific_configuration": {
+      "seed": 42,
+      "background": "white",
+      "directions": 3,
+      "fusion_steps": 1000
+    },
+    "position_encoding": true,
+    "train_frames": 112,
+    "test_frames": 13,
+    "timer_scope": "native original PanoDF_corse white-background online rendering/SAM2/frozen scalar-score CNN/Mask five cos-latitude losses/backward/Gaussian optimization and densification; CUDA-synchronized 1000-step blocks",
+    "excluded": "independent fresh shared CNN pretraining, initialization, fixed input feature cache, progress/checkpoint/validation/final render",
+    "initialization_sha256": {
+      "reconstruction.json": "de65a8a888784e4a1e5be7dd8617fa6386b96e7d5c9de5689db0b03b274f46ed",
+      "reconstruction.ply": "8f337fe8b1cdb183685ef7c211fd1d503865a4e56e34518f4bff7bb4ca98fd8d"
+    }
+  },
+  {
+    "run": "/panodf_corse_white_native2880_building_park_20261126/runs/park",
+    "scene": "park",
+    "directions": 3,
+    "original_files_sha256": {
+      "config.yaml": "516aff62a432b82c56f25752a2a9f151c04d6de3afeec6134e40a249d7469c09",
+      "provenance.json": "84bce2d345f1f232aa8bd1005d181479745caeaafe9948b5fb5659dd560903c2",
+      "split_manifest.json": "fbc1dfc9049355826bad502e2b876efe7a7b513771faf3772f8848fc2d4fe9d0",
+      "fusion_train.json": "fbb2ec0d863396de47fc9a0474f04c7d021ad0ce3e2cf8f1a66a6cc8f09fab4a",
+      "fusion_validation.json": "1e07f948c28ca1f243d950500adb72845198ac408de2dfa8ba05f8dfc68b793e"
+    },
+    "scientific_configuration": {
+      "seed": 42,
+      "background": "white",
+      "directions": 3,
+      "fusion_steps": 1000
+    },
+    "position_encoding": true,
+    "train_frames": 90,
+    "test_frames": 10,
+    "timer_scope": "native original PanoDF_corse white-background online rendering/SAM2/frozen scalar-score CNN/Mask five cos-latitude losses/backward/Gaussian optimization and densification; CUDA-synchronized 1000-step blocks",
+    "excluded": "independent fresh shared CNN pretraining, initialization, fixed input feature cache, progress/checkpoint/validation/final render",
+    "initialization_sha256": {
+      "reconstruction.json": "8f35d566a54d105647df27f1992d3093c0645c906d60d1ae0cabad1f290af7e1",
+      "reconstruction.ply": "bd54351f546f1645cf92f7a147a624ac3b137d133a30c774d3bbf3ac01aebba7"
+    }
+  },
+  {
+    "run": "/panodf_corse_white_native2880_building_park_20261126/runs/building",
+    "scene": "building",
+    "directions": 3,
+    "original_files_sha256": {
+      "config.yaml": "71e0121f028db143a62fcfea59c44ae9b523b62314190b2f1ad60083ad372c75",
+      "provenance.json": "4711eed9f23e91d3453ef506e3802614b7dc0d59281d743e1b21bcefb47ab1fb",
+      "split_manifest.json": "552677fc127fa116aa5e5d5865d188ab107f4d5fcf7511c0f32bb49170354aab",
+      "fusion_train.json": "fc8829f4fbb71a0fb102553f6452e7d9c2b331205c49d9637d824a30ce17fc17",
+      "fusion_validation.json": "dd126f0487ac8aa50baa953d517f930e8b88152a5319dcbbd8cddfbfcd7818ee"
+    },
+    "scientific_configuration": {
+      "seed": 42,
+      "background": "white",
+      "directions": 3,
+      "fusion_steps": 1000
+    },
+    "position_encoding": true,
+    "train_frames": 77,
+    "test_frames": 9,
+    "timer_scope": "native original PanoDF_corse white-background online rendering/SAM2/frozen scalar-score CNN/Mask five cos-latitude losses/backward/Gaussian optimization and densification; CUDA-synchronized 1000-step blocks",
+    "excluded": "independent fresh shared CNN pretraining, initialization, fixed input feature cache, progress/checkpoint/validation/final render",
+    "initialization_sha256": {
+      "reconstruction.json": "b64a01be144365ee99d5c0c8e2e8220c0f3b22cf2cf1b55d43ca75d8b1192b9e",
+      "reconstruction.ply": "5bb72fc4d7b64a4f7586bcedc499ea218304bf3d64eed4680defe5bc97b35775"
+    }
+  },
+  {
+    "run": "/panodf_white2880_direction_ablation_four_20261127/runs/temple_dir10",
+    "scene": "temple",
+    "directions": 10,
+    "original_files_sha256": {
+      "config.yaml": "971d651051375e22821347705edc9ca82dad0a1a85067ae9e8b2e16baa8417c0",
+      "provenance.json": "0fd7b16fb17ce186b8127d3bedc0e0534d7a0189ea32429548f6c0bfec5b930a",
+      "split_manifest.json": "510b86c732140f8accdd8a939e57db7e27e10e6e62f77410938641878fdaf218",
+      "fusion_train.json": "0d2701892c3f385b409b03f61b1e57b2daf822207964e35d97352f2e7fda76bc",
+      "fusion_validation.json": "9ab8d591996cba34eb2e4e47c0c16dadeb4a2de6d2491987aa297fe855df0f7a"
+    },
+    "scientific_configuration": {
+      "seed": 42,
+      "background": "white",
+      "directions": 10,
+      "fusion_steps": 1000
+    },
+    "position_encoding": true,
+    "train_frames": 112,
+    "test_frames": 13,
+    "timer_scope": "native white-background PanoDF_corse online render/SAM2/frozen CNN/Mask with five cos-latitude losses, backward, Gaussian optimization and densification",
+    "excluded": "independent CNN pretraining, initialization, fixed input feature cache, progress, checkpoints and final render",
+    "initialization_sha256": {
+      "reconstruction.json": "2efd4e0eb0d09c39af88dea63cfaa6483d308e3453cd88542fc1564bd0890680",
+      "reconstruction.ply": "a5e6d2054cd6d7b37248c710b5879b68bcec506ae572a76154d66cb4b5a34020"
+    }
+  },
+  {
+    "run": "/panodf_white2880_direction_ablation_four_20261127/runs/temple_dir1",
+    "scene": "temple",
+    "directions": 1,
+    "original_files_sha256": {
+      "config.yaml": "9d051adf1f4ec70667995382429ac7b9c95112df34f2f405c8dfe1cba3548c79",
+      "provenance.json": "9c55735e3b3d108f01015778ea78f0ddb566a5caa5ae1f831145683ce12f3039",
+      "split_manifest.json": "510b86c732140f8accdd8a939e57db7e27e10e6e62f77410938641878fdaf218",
+      "fusion_train.json": "0d2701892c3f385b409b03f61b1e57b2daf822207964e35d97352f2e7fda76bc",
+      "fusion_validation.json": "9ab8d591996cba34eb2e4e47c0c16dadeb4a2de6d2491987aa297fe855df0f7a"
+    },
+    "scientific_configuration": {
+      "seed": 42,
+      "background": "white",
+      "directions": 1,
+      "fusion_steps": 1000
+    },
+    "position_encoding": true,
+    "train_frames": 112,
+    "test_frames": 13,
+    "timer_scope": "native white-background PanoDF_corse online render/SAM2/frozen CNN/Mask with five cos-latitude losses, backward, Gaussian optimization and densification",
+    "excluded": "independent CNN pretraining, initialization, fixed input feature cache, progress, checkpoints and final render",
+    "initialization_sha256": {
+      "reconstruction.json": "2efd4e0eb0d09c39af88dea63cfaa6483d308e3453cd88542fc1564bd0890680",
+      "reconstruction.ply": "a5e6d2054cd6d7b37248c710b5879b68bcec506ae572a76154d66cb4b5a34020"
+    }
+  },
+  {
+    "run": "/emerald_crossing_four_runs_20261127/PanoDF/runs/emerald_crossing_balloon_groups_dir1",
+    "scene": "emerald_crossing_balloon_groups",
+    "directions": 1,
+    "original_files_sha256": {
+      "config.yaml": "2917195769ab296215052aba66afb0d15287bf05252d70517a6d92fbaf159210",
+      "provenance.json": "f6313685f246ddb71cfd97930cdbe8fc5fce6254dc999cef1cfa063a7b9116e5",
+      "split_manifest.json": "39de600d3e02f1db0e927130a60939b055788c66edf29f9c47ee532700078716",
+      "fusion_train.json": "7b9af8f960139070f02e95f46e90f6e57e5a6391558ebc56fa2bab5d843e7dfa",
+      "fusion_validation.json": "4ea27a01c4e901502b650a9e8d5946c11a0733df29e5a7cc9b7ed65da2a2150c"
+    },
+    "scientific_configuration": {
+      "seed": 42,
+      "background": "white",
+      "directions": 1,
+      "fusion_steps": 1000
+    },
+    "position_encoding": true,
+    "train_frames": 180,
+    "test_frames": 20,
+    "timer_scope": "native white-background PanoDF_corse online render/SAM2/frozen CNN/Mask with five cos-latitude losses, backward, Gaussian optimization and densification",
+    "excluded": "independent CNN pretraining, initialization, fixed input feature cache, progress, checkpoints and final render",
+    "initialization_sha256": {
+      "reconstruction.json": "2cdf2741bf229a1b2bbc049e96c48e0a5cf57c6c3d6fad19ea64cddebb592861",
+      "reconstruction.ply": "59873f90953d4dabc807c42cdd6e05d35db0d2566fd79296d7d6c2feca53b5c3"
+    }
+  },
+  {
+    "run": "/emerald_crossing_four_runs_20261127/PanoDF/runs/emerald_crossing_balloon_groups_dir10",
+    "scene": "emerald_crossing_balloon_groups",
+    "directions": 10,
+    "original_files_sha256": {
+      "config.yaml": "78d4cd5f86f866d19294c855193851de82e357717520a5a7e2e5b20cac317574",
+      "provenance.json": "5efe4ccfcb2aa88898fa24e5b07238a0ef25b4b183f92e89fbcf6c7581f64e37",
+      "split_manifest.json": "39de600d3e02f1db0e927130a60939b055788c66edf29f9c47ee532700078716",
+      "fusion_train.json": "7b9af8f960139070f02e95f46e90f6e57e5a6391558ebc56fa2bab5d843e7dfa",
+      "fusion_validation.json": "4ea27a01c4e901502b650a9e8d5946c11a0733df29e5a7cc9b7ed65da2a2150c"
+    },
+    "scientific_configuration": {
+      "seed": 42,
+      "background": "white",
+      "directions": 10,
+      "fusion_steps": 1000
+    },
+    "position_encoding": true,
+    "train_frames": 180,
+    "test_frames": 20,
+    "timer_scope": "native white-background PanoDF_corse online render/SAM2/frozen CNN/Mask with five cos-latitude losses, backward, Gaussian optimization and densification",
+    "excluded": "independent CNN pretraining, initialization, fixed input feature cache, progress, checkpoints and final render",
+    "initialization_sha256": {
+      "reconstruction.json": "2cdf2741bf229a1b2bbc049e96c48e0a5cf57c6c3d6fad19ea64cddebb592861",
+      "reconstruction.ply": "59873f90953d4dabc807c42cdd6e05d35db0d2566fd79296d7d6c2feca53b5c3"
+    }
+  }
+]

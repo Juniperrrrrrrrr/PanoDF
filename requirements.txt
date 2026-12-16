@@ -1,0 +1,13 @@
+# Install PyTorch 2.5.1 / torchvision 0.20.1 from the cu124 wheel index first.
+numpy<2
+Pillow
+PyYAML
+munch
+natsort
+plyfile
+tqdm
+GitPython
+torchmetrics
+av
+opencv-python
+# SAM 2, fused-ssim, simple-knn and local CUDA modules: see README.
