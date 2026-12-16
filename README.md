@@ -183,6 +183,10 @@ contains those first three. No new random orientation set was substituted.
 The release preserves the upstream notices for [SPaGS](https://junboli-cn.github.io/spags/),
 [NeRFICG](https://github.com/nerficg-project/nerficg), ICGui and CudaUtils in their
 original directories. SAM 2 and the external CUDA dependencies retain their own
-licenses. See [third-party notices](docs/THIRD_PARTY.md). Paper bibliographic
-metadata and licensing of the new PanoDF-specific release files await author
-confirmation; no author names or paper links have been invented.
+licenses. See [third-party notices](docs/THIRD_PARTY.md).
+
+Original PanoDF contributions are licensed under the [MIT License](LICENSE),
+Copyright (c) 2026 PanoDF contributors. Third-party components retain their
+original licenses and copyright notices.
+
+Paper bibliographic metadata awaits author confirmation.
