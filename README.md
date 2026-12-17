@@ -11,14 +11,13 @@ pretrained independently for each scene for 1,000 steps, then frozen during
 
 ## Data and requirements
 
-The repository contains code, twelve main configurations, four direction-ablation
-configurations, exact split lists, and input-geometry checksums. It does not
-include trained scene checkpoints or the SAM 2 base weights.
+The repository contains code, twelve main configurations, exact split lists,
+and input-geometry checksums. It does not include trained scene checkpoints or
+the SAM 2 base weights.
 
 - [Data access, scene coverage, layout and checksums](docs/DATA.md)
 - [Installation and external dependency version status](docs/INSTALL.md)
 - [Checks actually performed and remaining validation limits](docs/VALIDATION.md)
-- [Direction ablations and the single-branch position encoding](docs/ABLATIONS.md)
 
 [Download the public data core on Google Drive](https://drive.google.com/drive/folders/1kkDo2mJehD4JOgET2g6ZGry2O7sSH7kn):
 **City, Balloons, Park and Building**, approximately 1.92 GB in five ZIPs including
@@ -217,7 +216,7 @@ CNN pretraining, initialization, fixed input caches, progress/checkpoint handlin
 validation and final rendering are recorded separately. CNN time is not added to
 the reported reconstruction time.
 
-## Scenes and direction ablations
+## Scenes
 
 Paper synthetic scenes: Pavillion, Lone Monk, City (`modern_city_people`) and
 Balloons (`emerald_crossing_balloon_groups`). Real scenes: Library, Dormitory,
@@ -227,12 +226,6 @@ The frame splits are 112/13 for Pavillion, Lone Monk and the six public real
 scenes; 180/20 for City/Balloons; 90/10 for Park; 77/9 for Building. CNN fit and
 validation use disjoint subsets of reconstruction training views. Test views
 enter neither optimization nor CNN pretraining.
-
-The one- and ten-direction Balloons/Temple configurations in `configs/ablations/`
-reuse the corresponding scene data. Their three-direction reference is in
-`configs/main/`. Use matching `--rotations 1` or `10`, and keep
-`--max-height 1440`. The exact matrices and single-direction PE behavior are
-explained in [ABLATIONS.md](docs/ABLATIONS.md).
 
 ## License and provenance
 
